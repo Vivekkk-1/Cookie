@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Sweet Spot - Gourmet Cookies & Brownies</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Font Awesome for social media icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom Tailwind Configuration for theme colors */
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-beige': '#F5F5DC', /* Classic Beige/Cream */
+                        'accent-chocolate': '#4A2C2A', /* Rich Brown for text and accents */
+                        'highlight-amber': '#FFD700', /* Golden accent for a gourmet feel */
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+        /* Custom style for the loading spinner */
+        .spinner {
+            border-top-color: #4A2C2A;
+            border-left-color: #4A2C2A;
+            border-bottom-color: transparent;
+            border-right-color: transparent;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-primary-beige text-accent-chocolate font-sans antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-10 bg-primary-beige/95 shadow-lg backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto p-4 flex justify-between items-center">
+            <!-- Logo/Company Name -->
+            <h1 class="text-3xl font-extrabold text-accent-chocolate tracking-wider">
+                <span class="text-highlight-amber">S</span>weet <span class="text-highlight-amber">S</span>pot
+            </h1>
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-6 font-semibold">
+                <a href="#products" class="hover:text-highlight-amber transition duration-300">Our Treats</a>
+                <a href="#assistant" class="hover:text-highlight-amber transition duration-300">Pairing Assistant</a>
+                <a href="#about" class="hover:text-highlight-amber transition duration-300">About Us</a>
+                <a href="#contact" class="hover:text-highlight-amber transition duration-300">Contact</a>
+            </nav>
+            <!-- Call to Action -->
+            <button class="bg-accent-chocolate text-primary-beige py-2 px-6 rounded-full font-bold shadow-lg hover:shadow-xl transform hover:scale-105 transition duration-300">
+                Order Now
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section (First Impression) - UPDATED FOR ATTRACTIVENESS -->
+    <section class="relative h-[70vh] md:h-[90vh] flex items-center justify-center overflow-hidden">
+        <!-- Background Image/Overlay: Increased height, richer image placeholder, and reduced overlay contrast -->
+        <div class="absolute inset-0 bg-[url('https://placehold.co/1200x900/4A2C2A/F5F5DC?text=Gourmet+Chocolate+Desserts')] bg-cover bg-center opacity-80"></div>
+        
+        <div class="relative z-10 text-center p-8 bg-primary-beige/95 backdrop-blur-sm rounded-2xl shadow-2xl max-w-3xl mx-4 border-4 border-highlight-amber transform transition duration-500 hover:shadow-2xl/90">
+            <p class="text-xl md:text-2xl text-accent-chocolate font-extrabold mb-3">Welcome to The Sweet Spot</p>
+            <h2 class="text-5xl md:text-7xl font-black text-accent-chocolate mb-6 leading-tight uppercase tracking-wider">
+                Baked Goods that Taste Like Home.
+            </h2>
+            <p class="text-lg md:text-xl text-accent-chocolate/90 mb-8">
+                Indulge in our signature, freshly baked cookies and brownies, perfect for every craving.
+            </p>
+            <a href="#products" class="inline-block bg-highlight-amber text-accent-chocolate py-4 px-12 rounded-full text-xl font-bold shadow-xl hover:bg-highlight-amber/80 transition duration-300 transform hover:scale-105">
+                View Our Decadent Menu
+            </a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-16 md:py-24 max-w-7xl mx-auto px-4">
+        <h3 class="text-4xl font-bold text-center mb-4 text-accent-chocolate">Our Irresistible Treats</h3>
+        <p class="text-center text-xl text-accent-chocolate/80 mb-12">From budget-friendly bundles to gourmet delights.</p>
+
+        <!-- Product Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            
+            <!-- Product Card 1: Classic Cookies -->
+            <div class="bg-white rounded-xl shadow-xl overflow-hidden transform transition duration-500 hover:scale-[1.02] border-t-8 border-highlight-amber" data-product-id="classic_cookie">
+                <img src="https://placehold.co/600x400/FFD700/4A2C2A?text=Classic+Cookie" alt="Classic Chocolate Chip Cookies" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h4 class="text-2xl font-bold text-accent-chocolate mb-2">Classic Chocolate Chip</h4>
+                    <p class="text-gray-500 mb-4 h-12">Crispy edges, gooey center. The perfect timeless treat.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-3xl font-extrabold text-accent-chocolate">$12.00</span>
+                        <span class="text-sm font-semibold text-highlight-amber bg-accent-chocolate px-3 py-1 rounded-full">Per Dozen</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 2: Fudge Brownies -->
+            <div class="bg-white rounded-xl shadow-xl overflow-hidden transform transition duration-500 hover:scale-[1.02] border-t-8 border-accent-chocolate" data-product-id="fudge_brownie">
+                <img src="https://placehold.co/600x400/4A2C2A/F5F5DC?text=Fudge+Brownie" alt="Double Fudge Brownies" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h4 class="text-2xl font-bold text-accent-chocolate mb-2">Double Fudge Brownie</h4>
+                    <p class="text-gray-500 mb-4 h-12">Dense, dark, and supremely fudgy. Chocolate heaven.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-3xl font-extrabold text-accent-chocolate">$4.00</span>
+                        <span class="text-sm font-semibold text-primary-beige bg-accent-chocolate px-3 py-1 rounded-full">Per Piece</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 3: Gourmet Cookies -->
+            <div class="bg-white rounded-xl shadow-xl overflow-hidden transform transition duration-500 hover:scale-[1.02] border-t-8 border-highlight-amber" data-product-id="caramel_crunch">
+                <img src="https://placehold.co/600x400/FFD700/4A2C2A?text=Caramel+Cookie" alt="Salted Caramel Cookies" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h4 class="text-2xl font-bold text-accent-chocolate mb-2">Salted Caramel Crunch</h4>
+                    <p class="text-gray-500 mb-4 h-12">A sophisticated blend of sweet caramel and sea salt.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-3xl font-extrabold text-accent-chocolate">$18.00</span>
+                        <span class="text-sm font-semibold text-highlight-amber bg-accent-chocolate px-3 py-1 rounded-full">Gourmet Box</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 4: Special Brownies -->
+            <div class="bg-white rounded-xl shadow-xl overflow-hidden transform transition duration-500 hover:scale-[1.02] border-t-8 border-accent-chocolate" data-product-id="pecan_nutella">
+                <img src="https://placehold.co/600x400/4A2C2A/F5F5DC?text=Nutty+Brownie" alt="Pecan & Nutella Brownies" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h4 class="text-2xl font-bold text-accent-chocolate mb-2">Pecan & Nutella Delight</h4>
+                    <p class="text-gray-500 mb-4 h-12">Layers of rich Nutella and crunchy toasted pecans.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-3xl font-extrabold text-accent-chocolate">$6.00</span>
+                        <span class="text-sm font-semibold text-primary-beige bg-accent-chocolate px-3 py-1 rounded-full">Premium</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- LLM Feature 1: Perfect Pairing Assistant (Customer Facing) -->
+    <section id="assistant" class="py-16 md:py-24 max-w-4xl mx-auto px-4">
+        <div class="bg-white p-8 rounded-xl shadow-2xl border-b-8 border-highlight-amber">
+            <h3 class="text-3xl font-bold text-center mb-4 text-accent-chocolate flex items-center justify-center">
+                ✨ Perfect Pairing Assistant
+            </h3>
+            <p class="text-center text-lg text-gray-600 mb-6">
+                Tell us your current mood or craving, and we'll suggest the ideal treat from our menu!
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 mb-4">
+                <input type="text" id="cravingInput" placeholder="e.g., I need something cozy, or a tart flavor..." 
+                       class="flex-grow p-3 border-2 border-primary-beige rounded-lg focus:ring-accent-chocolate focus:border-accent-chocolate transition duration-200">
+                <button id="suggestTreatButton" 
+                        class="bg-accent-chocolate text-primary-beige py-3 px-8 rounded-lg font-bold shadow-md hover:bg-accent-chocolate/90 transition duration-300 flex items-center justify-center disabled:opacity-50">
+                    <span id="suggestButtonText">Find My Treat</span>
+                    <div id="suggestLoading" class="hidden w-5 h-5 border-2 border-white rounded-full spinner ml-2"></div>
+                </button>
+            </div>
+            
+            <!-- Assistant Output -->
+            <div id="assistantOutput" class="mt-6 p-4 bg-primary-beige rounded-lg text-accent-chocolate border-l-4 border-highlight-amber min-h-[50px] flex items-center">
+                Type your craving above to get started!
+            </div>
+            <p id="assistantError" class="text-red-600 text-sm mt-2 hidden"></p>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-16 bg-accent-chocolate text-primary-beige">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h3 class="text-3xl font-bold mb-4">Our Story</h3>
+            <p class="text-lg leading-relaxed mb-6">
+                Born out of a simple love for baking, The Sweet Spot is committed to using only the finest ingredients—real butter, premium chocolate, and farm-fresh eggs—to create moments of pure bliss. Every cookie and brownie is crafted by hand with passion, ensuring that the aroma alone brings a smile to your face. We believe that life is better with a little bit of sweetness!
+            </p>
+            <a href="#contact" class="inline-block border border-primary-beige text-primary-beige py-2 px-6 rounded-full font-semibold hover:bg-primary-beige hover:text-accent-chocolate transition duration-300">
+                Meet the Bakers
+            </a>
+        </div>
+    </section>
+
+    <!-- LLM Feature 2: Flavor Brainstormer (Admin/Internal Tool) -->
+    <section id="brainstormer" class="py-16 max-w-4xl mx-auto px-4">
+        <div class="bg-primary-beige p-8 rounded-xl shadow-2xl border-b-8 border-accent-chocolate">
+            <h3 class="text-3xl font-bold text-center mb-4 text-accent-chocolate flex items-center justify-center">
+                ✨ Flavor Brainstormer
+            </h3>
+            <p class="text-center text-lg text-gray-600 mb-6">
+                Get unique, gourmet cookie and brownie flavor combinations for your next special item.
+            </p>
+            <div class="text-center mb-4">
+                <button id="brainstormButton" 
+                        class="bg-highlight-amber text-accent-chocolate py-3 px-8 rounded-lg font-bold shadow-md hover:bg-highlight-amber/90 transition duration-300 flex items-center justify-center mx-auto disabled:opacity-50">
+                    <span id="brainstormButtonText">Generate 3 New Flavors</span>
+                    <div id="brainstormLoading" class="hidden w-5 h-5 border-2 border-accent-chocolate rounded-full spinner ml-2"></div>
+                </button>
+            </div>
+            
+            <!-- Brainstormer Output -->
+            <div id="brainstormOutput" class="mt-6 p-4 bg-white rounded-lg text-accent-chocolate border-l-4 border-accent-chocolate min-h-[100px] flex items-center">
+                Click the button to get some fresh ideas!
+            </div>
+            <p id="brainstormError" class="text-red-600 text-sm mt-2 hidden"></p>
+        </div>
+    </section>
+
+    <!-- Contact & Pre-Footer Section -->
+    <section id="contact" class="py-16 max-w-3xl mx-auto px-4 text-center">
+        <h3 class="text-3xl font-bold mb-4 text-accent-chocolate">Ready for a Treat?</h3>
+        <p class="text-xl text-accent-chocolate/80 mb-8">
+            We deliver locally! Check out our social channels for daily specials and new flavors.
+        </p>
+        <button class="bg-accent-chocolate text-primary-beige py-3 px-12 rounded-full text-xl font-bold shadow-2xl hover:bg-accent-chocolate/90 transform hover:scale-105 transition duration-300">
+            Start Your Order
+        </button>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-accent-chocolate text-primary-beige py-8">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center">
+            
+            <p class="mb-4 md:mb-0">&copy; 2025 The Sweet Spot Co. All rights reserved.</p>
+
+            <!-- Social Media Links -->
+            <div class="flex space-x-6 text-2xl">
+                <!-- Instagram -->
+                <a href="https://instagram.com/yourcompanyhandle" target="_blank" rel="noopener noreferrer" 
+                   class="hover:text-highlight-amber transition duration-300" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <!-- Facebook -->
+                <a href="https://facebook.com/yourcompanyhandle" target="_blank" rel="noopener noreferrer" 
+                   class="hover:text-highlight-amber transition duration-300" aria-label="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <!-- Email (Optional but good practice) -->
+                <a href="mailto:hello@sweetspot.com" 
+                   class="hover:text-highlight-amber transition duration-300" aria-label="Email Us">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+            
+        </div>
+    </footer>
+
+    <script>
+        // --- Gemini API Configuration and Helper Functions ---
+        const GEMINI_MODEL = "gemini-2.5-flash-preview-09-2025";
+
+        /**
+         * Generic function to call the Gemini API with exponential backoff.
+         */
+        async function callGeminiApi(prompt, systemInstruction = null, useSearch = true) {
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
+            const MAX_RETRIES = 5;
+            let delay = 1000;
+
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                ...(useSearch && { tools: [{ "google_search": {} }] }),
+                ...(systemInstruction && { systemInstruction: { parts: [{ text: systemInstruction }] } }),
+            };
+
+            for (let i = 0; i < MAX_RETRIES; i++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.status === 429 && i < MAX_RETRIES - 1) {
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        delay *= 2;
+                        continue;
+                    }
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    return result.candidates?.[0]?.content?.parts?.[0]?.text || "Error: Could not generate content.";
+
+                } catch (error) {
+                    console.error(`Attempt ${i + 1} failed:`, error);
+                    if (i < MAX_RETRIES - 1) {
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        delay *= 2;
+                    } else {
+                        return "Failed to connect to the AI assistant. Please try again later.";
+                    }
+                }
+            }
+        }
+
+        // --- Feature 1: Perfect Pairing Assistant Logic ---
+
+        const productMenu = `
+            1. Classic Chocolate Chip: Crispy edges, gooey center. The perfect timeless treat.
+            2. Double Fudge Brownie: Dense, dark, and supremely fudgy. Intense chocolate heaven.
+            3. Salted Caramel Crunch: A sophisticated blend of sweet caramel and sea salt. Crunchy.
+            4. Pecan & Nutella Delight: Nutty, rich hazelnut and toasted pecans. Premium and complex.
+        `;
+        
+        const suggestButton = document.getElementById('suggestTreatButton');
+        const cravingInput = document.getElementById('cravingInput');
+        const assistantOutput = document.getElementById('assistantOutput');
+        const suggestLoading = document.getElementById('suggestLoading');
+        const suggestButtonText = document.getElementById('suggestButtonText');
+        const assistantError = document.getElementById('assistantError');
+
+        suggestButton.addEventListener('click', handleTreatSuggestion);
+
+        async function handleTreatSuggestion() {
+            const craving = cravingInput.value.trim();
+            if (!craving) {
+                assistantError.textContent = "Please describe your craving or mood first!";
+                assistantError.classList.remove('hidden');
+                assistantOutput.innerHTML = 'Type your craving above to get started!';
+                return;
+            }
+            assistantError.classList.add('hidden');
+            
+            // UI state: Loading
+            suggestButton.disabled = true;
+            suggestButtonText.textContent = "Suggesting...";
+            suggestLoading.classList.remove('hidden');
+            assistantOutput.innerHTML = '<div class="w-full text-center text-accent-chocolate/50">Consulting the flavor gods...</div>';
+
+            const systemInstruction = `You are The Sweet Spot's Perfect Pairing Assistant. Your job is to analyze the customer's craving or mood and recommend ONE specific dessert from the menu below that best matches their need. Your response must be enthusiastic, friendly, and concise (max 3 sentences). Start your recommendation by naming the item in bold.
+
+            Current Menu:
+            ${productMenu}
+            `;
+
+            const prompt = `Customer's craving/mood: "${craving}". Which item do you recommend and why?`;
+
+            const result = await callGeminiApi(prompt, systemInstruction, false); // No search needed, use fixed menu
+            
+            // UI state: Finished
+            suggestButton.disabled = false;
+            suggestButtonText.textContent = "Find My Treat";
+            suggestLoading.classList.add('hidden');
+
+            assistantOutput.innerHTML = result.replace(/\*\*(.*?)\*\*/g, '<span class="font-extrabold text-highlight-amber">$1</span>');
+        }
+
+        // --- Feature 2: Flavor Brainstormer Logic ---
+
+        const brainstormButton = document.getElementById('brainstormButton');
+        const brainstormOutput = document.getElementById('brainstormOutput');
+        const brainstormLoading = document.getElementById('brainstormLoading');
+        const brainstormButtonText = document.getElementById('brainstormButtonText');
+        const brainstormError = document.getElementById('brainstormError');
+
+        brainstormButton.addEventListener('click', handleFlavorBrainstorm);
+
+        async function handleFlavorBrainstorm() {
+            brainstormError.classList.add('hidden');
+            
+            // UI state: Loading
+            brainstormButton.disabled = true;
+            brainstormButtonText.textContent = "Brainstorming...";
+            brainstormLoading.classList.remove('hidden');
+            brainstormOutput.innerHTML = '<div class="w-full text-center text-accent-chocolate/50">Searching the web for the next big flavor...</div>';
+
+            const systemInstruction = `You are a world-class pastry chef and flavor innovator for a gourmet dessert company. Your task is to generate 3 unique, highly creative, and delicious flavor combinations for either a cookie or a brownie that is not already on their menu. For each idea, provide a flavor name, the main components, and a brief, enticing description. Format the output as a numbered list.`;
+
+            const prompt = `Generate 3 innovative dessert flavor concepts for a cookie or brownie. Do not use plain chocolate chip, plain fudge, salted caramel, or pecan/nutella.`;
+
+            const result = await callGeminiApi(prompt, systemInstruction, true); // Use search for fresh ideas
+            
+            // UI state: Finished
+            brainstormButton.disabled = false;
+            brainstormButtonText.textContent = "Generate 3 New Flavors";
+            brainstormLoading.classList.add('hidden');
+
+            // Simple Markdown-to-HTML conversion for list/bolding
+            let formattedResult = result
+                .replace(/\*\*(.*?)\*\*/g, '<span class="font-extrabold text-accent-chocolate">$1</span>') // Bold
+                .replace(/^- /gm, '<li class="mb-3">') // Convert markdown lists to HTML
+                .replace(/(\d+\.)\s/g, (match, p1) => `<p class="font-semibold mt-4">${p1} </p>`); // Numbered list
+
+            brainstormOutput.innerHTML = formattedResult;
+        }
+
+    </script>
+
+</body>
+</html>
